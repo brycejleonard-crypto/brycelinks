@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My links</title>
+<meta name="description" content="Watch live and find me everywhere else.">
+<style>
+  :root { --bg:#120b08; --panel:#211611; --line:#4a3024; --text:#fff5ec; --muted:#c9b3a5; --accent:#ff7a1a; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+    font:17px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif; }
+  main { width:100%; max-width:480px; margin:0 auto; padding:0 20px 40px; }
+  .banner { display:block; width:100%; max-width:960px; height:auto; margin:0 auto; }
+  header { text-align:center; margin-bottom:32px; }
+  .avatar { width:104px; height:104px; margin:-28px auto 14px; position:relative; border-radius:50%; border:3px solid var(--accent);
+    background:var(--panel); display:grid; place-items:center; overflow:hidden; font-size:42px; font-weight:800; }
+  .avatar img { width:100%; height:100%; object-fit:cover; }
+  h1 { margin:0; font-size:32px; line-height:1.15; font-weight:800; overflow-wrap:anywhere; }
+  header p { margin:8px 0 0; color:var(--muted); }
+  ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .link { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; padding:12px 20px;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; color:inherit; text-decoration:none; }
+  .link b { display:block; }
+  .link small { color:var(--muted); font-size:14px; }
+  a.link:hover { border-color:var(--accent); }
+  a.link:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
+  .featured { min-height:84px; background:var(--accent); border-color:var(--accent); color:#1b0d02; }
+  .featured b { font-size:21px; }
+  .featured small { color:#3b1b02; }
+  .unset { border-style:dashed; }
+</style>
+</head>
+<body>
+<img class="banner" src="banner.jpg" width="1500" height="500" alt="BryceOnRoblox: Trying every Roblox game I can find">
+<main>
+  <header>
+    <div class="avatar" id="avatar"></div>
+    <h1 id="name"></h1>
+    <p id="bio"></p>
+  </header>
+  <nav aria-label="My links"><ul id="links"></ul></nav>
+</main>
+<script>
+// ===== EDIT THIS PART =====
+const PAGE = {
+  name: "BryceOnRoblox",
+  bio: "Trying every Roblox game I can find.",
+  picture: "profile.jpg", // put a picture beside this file, then write its name, e.g. "me.jpg"
+  // The first link is the big button. Paste full https:// addresses. Links left empty stay hidden.
+  links: [
+    { title: "Twitch",    note: "Watch me live",     url: "https://www.twitch.tv/bryceonroblox" },
+    { title: "TikTok",    note: "Stream clips",      url: "https://www.tiktok.com/@bryceonroblox" },
+    { title: "YouTube",   note: "Videos and Shorts", url: "https://www.youtube.com/@BryceOnRobloxTV" },
+    { title: "Instagram", note: "Photos and Reels",  url: "https://www.instagram.com/bryceonroblox/" },
+    { title: "Discord",   note: "Join the community", url: "" },
+  ],
+};
+// ===== END OF EDIT PART =====
+
+const $ = id => document.getElementById(id);
+document.title = PAGE.name + " | Links";
+$("name").textContent = PAGE.name;
+$("bio").textContent = PAGE.bio;
+if (PAGE.picture) {
+  const img = new Image();
+  img.src = PAGE.picture; img.alt = PAGE.name;
+  $("avatar").append(img);
+} else {
+  $("avatar").textContent = PAGE.name.charAt(0);
+  $("avatar").setAttribute("aria-hidden", "true");
+}
+PAGE.links.filter(l => l.url).forEach((l, i) => {
+  const ready = /^https:\/\//.test(l.url);
+  const el = document.createElement(ready ? "a" : "div");
+  el.className = "link" + (i === 0 ? " featured" : "") + (ready ? "" : " unset");
+  if (ready) el.href = l.url;
+  const text = document.createElement("span");
+  const title = document.createElement("b"); title.textContent = l.title;
+  const note = document.createElement("small"); note.textContent = ready ? l.note : "Link not added yet";
+  text.append(title, note); el.append(text);
+  const li = document.createElement("li"); li.append(el); $("links").append(li);
+});
+</script>
+</body>
+</html>
